@@ -1,0 +1,6 @@
+pipecat-ai==1.18.0
+aiohttp
+cryptography
+faster-whisper
+onnx==1.23.2
+onnxruntime==1.32.0

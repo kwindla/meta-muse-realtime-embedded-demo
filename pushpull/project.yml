@@ -1,0 +1,43 @@
+name: MuseWatch
+options:
+  deploymentTarget:
+    watchOS: "11.0"
+settings:
+  base:
+    ARCHS: arm64
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  MuseWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: App
+      - path: ../Watch/VoiceEncoder.swift
+      - path: ../Watch/OpusLicense.txt
+      - path: ../Watch/DirectTrust.swift
+      - path: ../smartturn/SmartTurn.swift
+      - path: ../silero/Silero.swift
+      - path: ../endpoint/Detector.swift
+      - path: ../endpoint/Trace.swift
+      - path: ../endpoint/Microphone.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.MuseWatch.sim
+        PRODUCT_BUNDLE_IDENTIFIER[sdk=watchos*]: $(MUSE_WATCH_BUNDLE_ID)
+        INFOPLIST_FILE: Info.plist
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Send encrypted speech to the paired Mac through ngrok. The local demo runs on your Mac. Muse sends audio to Meta as you speak in live mode or after each turn."
+        INFOPLIST_KEY_CFBundleDisplayName: Muse Watch
+        INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_WKWatchOnly: YES
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "22"
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        TARGETED_DEVICE_FAMILY: "4"
+        OTHER_LDFLAGS: "$(inherited) -lopus -lwatch_smart_turn -lwatch_silero -framework Accelerate"
+        SWIFT_INCLUDE_PATHS: "$(SRCROOT)/../native/WatchOpus $(SRCROOT)/../native/smart-turn/include $(SRCROOT)/../native/silero/include"
+        LIBRARY_SEARCH_PATHS[sdk=watchsimulator*]: "$(SRCROOT)/../.build/opus/watchsimulator $(SRCROOT)/../native/smart-turn/target/aarch64-apple-watchos-sim/release $(SRCROOT)/../native/silero/target/aarch64-apple-watchos-sim/release"
+        LIBRARY_SEARCH_PATHS[sdk=watchos*]: "$(SRCROOT)/../.build/opus/watchos $(SRCROOT)/../native/smart-turn/target/aarch64-apple-watchos/release $(SRCROOT)/../native/silero/target/aarch64-apple-watchos/release"
+    scheme:
+      gatherCoverageData: false

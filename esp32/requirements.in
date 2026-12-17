@@ -1,0 +1,5 @@
+pipecat-ai[webrtc]==1.18.0
+aiortc==1.17.2
+fastapi
+pyserial==3.5
+aiohttp
