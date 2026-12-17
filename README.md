@@ -1,5 +1,12 @@
 # Meta Muse Realtime on Apple Watch and ESP32
 
+<p align="center">
+  <a href="https://www.youtube.com/shorts/aURjX_uNFNU">
+    <img src="https://i.ytimg.com/vi/aURjX_uNFNU/oardefault.jpg" width="270" alt="The EchoEar angel and Apple Watch devil debate whether a hot dog is a sandwich"><br>
+    <strong>▶ Watch the debate on YouTube Shorts</strong>
+  </a>
+</p>
+
 **Is a hot dog a sandwich?** Put an Apple Watch and an EchoEar ESP32-S3 a handspan apart and let them argue it out. Jade, the angel on the EchoEar, hosts and argues no. Cedar, the devil on the Watch, argues yes.
 
 An Apple silicon Mac runs two Pipecat bots. Each keeps its own Meta Muse Realtime session open. [The debate launcher](debate.py) sends one byte (`J`) through a pipe when Jade starts speaking, then closes the pipe. From there each device hears the other through its microphone. Either can interrupt. The Watch runs Silero VAD and Smart Turn locally. Jade uses Muse’s native turn detection. Both bots answer directly during the debate.
