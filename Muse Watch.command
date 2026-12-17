@@ -16,11 +16,7 @@ exec 9>.build/launcher.lock
 case "${1:-}" in
  --muse)
     shift
-    if [[ ! -f vendor/meta_realtime/llm.py ]]; then
-        echo "Install the Muse service with python3 install-muse.py first." >&2
-        exit 1
-    fi
-    : "${META_API_KEY:?Set META_API_KEY for Muse early access}"
+    : "${META_API_KEY:?Set META_API_KEY for Muse}"
     case " $* " in
       *" --debate "*) echo "Live debate starts both microphones and sends audio to Meta. Tap X to stop." ;;
       *" --stream-input "*) echo "Live mode sends detected speech to Meta as you speak, including abandoned turns." ;;

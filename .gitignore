@@ -60,7 +60,3 @@ managed_components/
 esp32/firmware/build*/
 !esp32/firmware/server/fixtures/prompt_france.wav
 !esp32/firmware/hil/fixtures/lean_resume.opus
-
-# Optional, access-controlled service sources
-/vendor/meta_realtime/
-/tests/meta_realtime_peer.py

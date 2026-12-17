@@ -57,20 +57,14 @@ The launcher expects one paired arm64 developer Watch. The synthetic test bypass
 
 ## Switch to Muse
 
-Live Muse requires both access to the Pipecat early-access integration and a Meta API key. The local cascade, firmware build and ESP32 transport checks work without either. With the GitHub CLI signed in to an authorized account, install the service and test peer once per checkout.
-
-```sh
-python3 install-muse.py
-```
-
-The [installer](install-muse.py) verifies the pinned file digests before writing to ignored paths under `vendor/` and `tests/`. An HTTP 404 from GitHub can mean your account lacks access. After installation the following tests run without Meta credentials.
+The Watch and EchoEar bots share the [Muse Realtime service](vendor/meta_realtime/) from [Pipecat PR #7491](https://github.com/pipecat-ai/pipecat/pull/7491). The service and [local test peer](tests/meta_realtime_peer.py) are included in this checkout. After `./bootstrap.sh`, the following tests work without a Meta key.
 
 ```sh
 ./check-muse.sh          # test with a local simulated peer
 ./check-muse.sh "$SIM"   # also test two turns per input mode on a simulator after ./check.sh
 ```
 
-Export `META_API_KEY` on the Mac and run `"./Muse Watch.command" --muse`. This sends completed turns to Meta, which holds the conversation context. Responses delegation uses low reasoning effort and hosted web search. There are no client delegation tools or local fallback.
+For live sessions, export `META_API_KEY` with Muse access on the Mac and run `"./Muse Watch.command" --muse`. This sends completed turns to Meta, which holds the conversation context. Responses delegation uses low reasoning effort and hosted web search. There are no client delegation tools or local fallback.
 
 For lower latency, launch the same app with live input enabled.
 

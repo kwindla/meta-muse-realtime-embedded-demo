@@ -4,7 +4,7 @@
 
 An Apple silicon Mac runs two Pipecat bots. Each keeps its own Meta Muse Realtime session open. [The debate launcher](debate.py) sends one byte (`J`) through a pipe when Jade starts speaking, then closes the pipe. From there each device hears the other through its microphone. Either can interrupt. The Watch runs Silero VAD and Smart Turn locally. Jade uses Muse’s native turn detection. Both bots answer directly during the debate.
 
-You can also talk to either bot yourself. Live Muse requires access to the Pipecat early-access integration and a Meta API key. You can build the Watch app, run its local voice pipeline and test the ESP32 transport without either.
+You can also talk to either bot yourself. Live sessions require a Meta API key with Muse access. You can build the Watch app, run its local voice pipeline and test the ESP32 transport without a key.
 
 See [SETUP.md](SETUP.md) for full setup, [LATENCY.md](LATENCY.md) for per-turn tables, and [THIRD_PARTY.md](THIRD_PARTY.md) for pinned components and licenses.
 
@@ -62,10 +62,9 @@ For the ESP32 host, [esp32/bootstrap.sh](esp32/bootstrap.sh) sets up a separate 
 
 ### Run with Muse
 
-Sign in to the GitHub CLI with an account that can read the early-access sources. [Install the service](install-muse.py) and run [the local peer tests](check-muse.sh) without an API key.
+The demo includes the public [Pipecat Muse Realtime integration](https://github.com/pipecat-ai/pipecat/pull/7491). After `./bootstrap.sh`, run the [local WebSocket tests](check-muse.sh) without an API key.
 
 ```sh
-python3 install-muse.py
 ./check-muse.sh
 ```
 

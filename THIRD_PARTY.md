@@ -4,7 +4,7 @@
 
 The Watch and ESP32 hosts use the pinned Pipecat 1.18.0 distribution. The Pipecat modules retain their [BSD 2-Clause license](vendor/LICENSE.pipecat). Imports point to the local packages so they work without replacing the installed Pipecat distribution.
 
-- The optional [Muse installer](install-muse.py) downloads the service, events, adapter and local WebSocket test peer for authorized accounts. It verifies the SHA-256 digest of each file and keeps these sources out of Git.
+- The [Muse Realtime service, events and adapter](vendor/meta_realtime/) and [test peer](tests/meta_realtime_peer.py) come from [Pipecat PR #7491](https://github.com/pipecat-ai/pipecat/pull/7491), merge commit [`cbda105`](https://github.com/pipecat-ai/pipecat/commit/cbda105cf69668429c51296bc913bee529ebc570). Pipecat 1.18.0 predates the merge. Only the module paths change to use `vendor.meta_realtime`.
 - [SmallWebRTC transport, connection and request handler](vendor/smallwebrtc/), from [Pipecat](https://github.com/pipecat-ai/pipecat/tree/eaaf81a7d56a4fdc7549221a96ecba3c67beb292/src/pipecat/transports/smallwebrtc) with the ESP32 SDP helpers from the same revision. Candidate filtering checks the exact LAN address.
 
 The host installs the [mono Opus encoder](esp32/lean_opus.py) on aiortc 1.17.2, which supplies per-packet SCTP flight accounting. The [RTVI liveness](esp32/demo_liveness.py) and [interruption](esp32/demo_interrupts.py) helpers are part of the ESP32 client.
